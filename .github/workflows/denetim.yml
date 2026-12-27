@@ -1,0 +1,79 @@
+# Her değişiklikte: biçim, lint, testler, lisans denetimi, arayüz testi, bozuk paketler (fuzz).
+# Gerçek hat, sürücü ve yönetici yetkisi isteyen denemeler burada koşmaz.
+name: denetim
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: denetim-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  RUSTUP_TOOLCHAIN: 1.101.0
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  test:
+    runs-on: windows-2025
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/.cargo/registry/cache
+            ~/.cargo/registry/index
+            target
+          key: test-1.101.0-${{ hashFiles('Cargo.lock') }}
+      - name: Rust
+        run: rustup toolchain install "$RUSTUP_TOOLCHAIN" --profile minimal -c clippy,rustfmt
+      - name: Biçim
+        run: cargo fmt --all --check
+      - name: Lint
+        run: cargo clippy --workspace --all-targets --locked -- -D warnings
+      - name: Testler
+        run: cargo test --workspace --locked
+      - name: Lisanslar
+        run: |
+          python scripts/lisanslar.py --denetle
+          python scripts/test_lisanslar.py
+      - name: Arayüz
+        run: node scripts/arayuz-test.mjs
+
+  fuzz:
+    runs-on: windows-2025
+    timeout-minutes: 30
+    env:
+      RUSTUP_TOOLCHAIN: nightly-2026-12-24
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/.cargo/bin/cargo-fuzz.exe
+            fuzz/target
+          key: fuzz-0.13.2-nightly-2026-12-24-${{ hashFiles('fuzz/Cargo.lock') }}
+      - name: Rust ve cargo-fuzz
+        run: |
+          rustup toolchain install "$RUSTUP_TOOLCHAIN" --profile minimal
+          [ -f ~/.cargo/bin/cargo-fuzz.exe ] || cargo install cargo-fuzz --version 0.13.2 --locked
+      - name: Bozuk paketler, hedef başına 30 sn
+        run: |
+          for hedef in packet tls dns quic; do
+            mkdir -p "fuzz/corpus/$hedef"
+            cargo fuzz run -s none "$hedef" "fuzz/corpus/$hedef" "fuzz/seeds/$hedef" -- -max_total_time=30 -print_final_stats=1
+          done

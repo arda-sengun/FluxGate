@@ -1,0 +1,15 @@
+target/
+node_modules/
+dist/
+*.log
+*.pdb
+*.etl
+*.pcap
+*.pcapng
+.env*
+/local/
+/fuzz/artifacts/
+/fuzz/corpus/
+/fuzz/coverage/
+/fuzz/target/
+/app/gen/

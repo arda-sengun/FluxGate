@@ -1,0 +1,70 @@
+:root { color-scheme: light dark }
+:root[data-theme=light] { color-scheme: light }
+:root[data-theme=dark] { color-scheme: dark }
+* { box-sizing: border-box; min-width: 0 }
+html, body { height: 100%; margin: 0 }
+html { overflow: hidden }
+body { background: var(--bg); color: var(--ink); overflow: clip; user-select: none }
+button, input, select { font: inherit; color: inherit }
+button { cursor: pointer; border: 0; background: none }
+h1, h2, h3, p, ul { margin: 0; padding: 0; font-weight: inherit }
+:focus-visible { outline: 3px solid var(--focus, currentColor); outline-offset: 2px }
+.rows { list-style: none }
+.rows li { display: flex; align-items: center; gap: 12px; min-height: 48px }
+.rows li > span { flex: 1; overflow-wrap: anywhere }
+.rows small { display: block; font-size: 13px; opacity: .75 }
+.rows select { display: block; width: 100%; max-width: 230px; margin-top: 2px; padding: 4px 0; background: transparent; border: 0; font-size: 14px; opacity: .85 }
+option { background: var(--bg); color: var(--ink) }
+.seg { display: flex }
+.seg button { flex: 1; min-height: 40px; padding: 6px 10px }
+.x { width: 40px; height: 40px; flex: none; display: grid; place-items: center }
+.x svg { width: 14px; stroke: currentColor; stroke-width: 2; fill: none }
+form label { display: block; font-size: 14px; margin-bottom: 4px }
+form div { display: flex; gap: 8px }
+form input { flex: 1; width: 0; height: 42px; padding: 0 12px }
+form button { padding: 0 16px }
+.err { font-size: 14px; min-height: 20px; margin-top: 4px }
+.hint, .none { font-size: 14px }
+.sw { position: relative; flex: none; width: 48px; height: 28px; padding: 0 }
+.sw i { position: absolute; top: 4px; left: 4px; width: 20px; height: 20px; transition: transform .22s cubic-bezier(.3, 1.4, .5, 1) }
+.sw[aria-checked=true] i { transform: translateX(20px) }
+.big { min-height: 44px; padding: 0 20px }
+.big:disabled { opacity: .55; cursor: default }
+@media (prefers-reduced-motion: reduce) { *, ::before, ::after { transition-duration: .01ms !important; animation: none !important } }
+:root { --bg: light-dark(#d9efe9, #052f35); --ink: light-dark(#05343b, #e4f6f1); --flux: light-dark(#0b6d78, #7fd6cf); --hot: light-dark(#f0553a, #ff7a5c); --soft: light-dark(#c2e3db, #0b434a); --focus: var(--hot) }
+body { font: 300 16px/1.5 "Segoe UI Variable Text", "Segoe UI", sans-serif; position: relative }
+.home { height: 100%; display: flex; flex-direction: column; transition: transform .38s cubic-bezier(.2, .8, .2, 1) }
+h1 { position: absolute; z-index: 1; top: 12px; left: 18px; padding: 2px 8px; background: var(--bg); font-size: 17px; font-weight: 600 }
+.gate { position: relative; flex: 1 1 340px; min-height: 230px; overflow: hidden }
+.gate svg { width: 100%; height: 100% }
+.gate path { fill: none; stroke: var(--flux); stroke-width: 2.5; stroke-linecap: round }
+.ring { position: absolute; left: 50%; top: calc(50% + 14px); width: 168px; height: 168px; margin: -84px; border-radius: 50%; background: var(--bg); border: 10px solid var(--ink); font-size: 24px; font-weight: 600; transition: background .5s, color .5s, border-color .5s, transform .2s }
+.ring:active { transform: scale(.96) }
+:root[data-power=on] .ring { background: var(--hot); border-color: var(--hot); color: #1d0a05 }
+:root:is([data-power=starting], [data-power=stopping]) .ring { border-color: var(--flux) }
+:root:is([data-power=error], [data-power=taken]) .ring { border-style: dashed; border-color: var(--hot); font-size: 19px }
+.say { flex: none; text-align: center; padding: 0 28px; min-height: 100px }
+#since { font-weight: 600 }
+[data-t=title] { font-family: "Segoe UI Variable Display", "Segoe UI", sans-serif; font-size: 40px; line-height: 1.1 }
+nav { flex: none; padding: 0 20px 18px }
+nav button { width: 100%; min-height: 48px; display: flex; align-items: center; justify-content: space-between; padding: 0 6px; font-weight: 600; border-top: 1px solid var(--soft); text-align: left }
+nav button span { font-weight: 300; opacity: .85 }
+.sheet { position: absolute; inset: 0; background: var(--bg); transform: translateX(100%); visibility: hidden; transition: transform .38s cubic-bezier(.2, .8, .2, 1), visibility 0s .38s; padding: 14px 24px 24px; overflow-y: auto; scrollbar-width: thin }
+.sheet.open { transform: none; visibility: visible; transition-delay: 0s }
+.home.away { transform: translateX(-25%); visibility: hidden }
+.back { min-height: 44px; font-weight: 600; margin-left: -6px; padding: 0 10px 0 6px; display: flex; align-items: center; gap: 8px }
+.back svg { width: 16px; fill: none; stroke: currentColor; stroke-width: 2.5 }
+h2 { font: 300 34px/1.2 "Segoe UI Variable Display", "Segoe UI", sans-serif; margin: 8px 0 18px }
+h3 { font-size: 15px; font-weight: 600; margin: 22px 0 4px }
+.seg { background: var(--soft); border-radius: 22px; padding: 4px } .seg button { border-radius: 18px } .seg [aria-checked=true] { background: var(--ink); color: var(--bg); font-weight: 600 }
+.rows li { min-height: 56px; border-bottom: 1px solid var(--soft) }
+.sw { border-radius: 14px; background: var(--soft) } .sw i { border-radius: 50%; background: var(--ink) } .sw[aria-checked=true] { background: var(--flux) } .sw[aria-checked=true] i { background: var(--bg) }
+form { margin-top: 18px } form input { border: 0; border-radius: 21px; background: var(--soft); padding: 0 18px } form button, .big { border-radius: 22px; background: var(--ink); color: var(--bg); font-weight: 600 }
+.x { border-radius: 50% } .now { font-size: 22px } .big { margin-top: 18px } .hint { margin-top: 12px } .err { font-weight: 600 }
+progress { appearance: none; display: block; width: 100%; height: 8px; margin: 14px 0; border: 0; border-radius: 4px; overflow: hidden; background: var(--soft) }
+progress::-webkit-progress-bar { background: var(--soft) } progress::-webkit-progress-value { background: var(--hot); transition: width .4s }
+.ring:disabled { cursor: default; opacity: .6 }
+.why { font-size: 13px; opacity: .8; overflow-wrap: anywhere }
+.pick { min-height: 44px; margin-top: 4px; padding: 0 2px; font-weight: 600; text-decoration: underline; text-underline-offset: 4px }
+[hidden] { display: none !important }
+.seg + .rows { margin-top: 18px }

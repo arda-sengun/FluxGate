@@ -1,0 +1,21 @@
+[workspace]
+resolver = "2"
+members = ["crates/core", "crates/divert", "crates/engine", "crates/cli", "crates/service", "crates/ipc", "app"]
+exclude = ["fuzz"]
+
+[workspace.package]
+version = "0.2.2"
+edition = "2021"
+license = "GPL-3.0-only"
+publish = false
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = "symbols"
+panic = "abort" # yarım kalmış bir motor yerine ölü süreç: gözetmen temizler
+
+# Testler taşma denetimi açıkken koşar; opt-level bozuk paket testlerini hızlandırır.
+[profile.dev]
+opt-level = 1
+debug = "line-tables-only"

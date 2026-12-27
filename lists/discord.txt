@@ -1,0 +1,6 @@
+# Her satır kendisini ve bütün alt alanlarını kapsar.
+discord.com
+discord.gg
+discordapp.com
+discordapp.net
+discord.media

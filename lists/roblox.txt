@@ -1,0 +1,5 @@
+# Her satır kendisini ve bütün alt alanlarını kapsar.
+# Site, giriş, API, oyuna katılma ve içerik.
+roblox.com
+# İçerik sunucusu. Ölçüm hattında engelli değil; operatöre göre değişebilir.
+rbxcdn.com
