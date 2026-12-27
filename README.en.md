@@ -152,10 +152,11 @@ contains no site names or addresses.
 
 ## Legal notice
 
-FluxGate is a free project written for coding education, research and sharing knowledge, and its source code is open to
-everyone for that purpose. Whether to use it is the user's own choice. All legal responsibility arising from its use
-belongs to the person using it, including following the rules where they live. The software is provided as is, without
-warranty. It is not affiliated with any company or project named here.
+> [!IMPORTANT]
+> FluxGate is a free project written for coding education, research and sharing knowledge, and its source code is open to
+> everyone for that purpose. Whether to use it is the user's own choice. All legal responsibility arising from its use
+> belongs to the person using it, including following the rules where they live. The software is provided as is, without
+> warranty. It is not affiliated with any company or project named here.
 
 ## Licence
 

@@ -150,10 +150,11 @@ adres bulunmaz.
 
 ## Yasal uyarı
 
-FluxGate; kodlama eğitimi, araştırma ve bilgi paylaşımı amacıyla yazılmış ve kaynak kodu bu amaçla herkese açılmış,
-ücretsiz bir projedir. Kullanıp kullanmamak kullanıcının kendi seçimidir. Kullanımından doğan her türlü yasal sorumluluk
-kullanan kişiye aittir; bulunduğu yerin kurallarına uymak da buna dahildir. Yazılım olduğu gibi, garanti verilmeden
-sunulur. Adı geçen hiçbir şirket ya da projeyle bağlantısı yoktur.
+> [!IMPORTANT]
+> FluxGate; kodlama eğitimi, araştırma ve bilgi paylaşımı amacıyla yazılmış ve kaynak kodu bu amaçla herkese açılmış,
+> ücretsiz bir projedir. Kullanıp kullanmamak kullanıcının kendi seçimidir. Kullanımından doğan her türlü yasal sorumluluk
+> kullanan kişiye aittir; bulunduğu yerin kurallarına uymak da buna dahildir. Yazılım olduğu gibi, garanti verilmeden
+> sunulur. Adı geçen hiçbir şirket ya da projeyle bağlantısı yoktur.
 
 ## Lisans
 
